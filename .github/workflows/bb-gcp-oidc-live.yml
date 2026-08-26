@@ -1,0 +1,54 @@
+name: bb-gcp-oidc-impact
+
+on:
+  push:
+    branches:
+      - 'bb-gcp-oidc-*'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  exchange-and-prove:
+    runs-on: ubuntu-latest
+    environment:
+      name: codex-max-impact-20260820025813
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Exchange GitHub OIDC for Google Cloud credentials
+        id: auth
+        uses: google-github-actions/auth@v3
+        with:
+          project_id: project-c25dce25-3348-447a-948
+          workload_identity_provider: projects/704807357391/locations/global/workloadIdentityPools/bb-gh-oidc-20260827/providers/github-env
+          service_account: bb-oidc-20260827@project-c25dce25-3348-447a-948.iam.gserviceaccount.com
+          create_credentials_file: true
+          export_environment_variables: true
+
+      - name: Install gcloud
+        uses: google-github-actions/setup-gcloud@v3
+
+      - name: Prove federated service-account authority
+        env:
+          EXPECTED_SA: bb-oidc-20260827@project-c25dce25-3348-447a-948.iam.gserviceaccount.com
+          PROJECT_ID: project-c25dce25-3348-447a-948
+          TEST_ENVIRONMENT: codex-max-impact-20260820025813
+        run: |
+          set -euo pipefail
+          ACTIVE_ACCOUNT="$(gcloud auth list --filter=status:ACTIVE --format='value(account)' | head -n1)"
+          test "$ACTIVE_ACCOUNT" = "$EXPECTED_SA"
+          gcloud auth print-access-token >/dev/null
+          gcloud projects describe "$PROJECT_ID" --format=json > project.json
+          jq -e --arg project "$PROJECT_ID" '.projectId == $project and .lifecycleState == "ACTIVE"' project.json >/dev/null
+          jq -n             --arg test_id "bb-gcp-oidc-20260827"             --arg run_id "${{ github.run_id }}"             --arg repository "${{ github.repository }}"             --arg ref "${{ github.ref }}"             --arg actor "${{ github.actor }}"             --arg environment "$TEST_ENVIRONMENT"             --arg service_account "$ACTIVE_ACCOUNT"             --slurpfile project project.json             '{test_id:$test_id,run_id:$run_id,repository:$repository,ref:$ref,actor:$actor,environment:$environment,service_account:$service_account,cloud_api_call_succeeded:true,gcp:{project_id:$project[0].projectId,project_number:$project[0].projectNumber,project_name:$project[0].name,lifecycle_state:$project[0].lifecycleState}}'             > gcp-oidc-proof.json
+          cat gcp-oidc-proof.json
+
+      - name: Upload non-secret proof
+        uses: actions/upload-artifact@v4
+        with:
+          name: bb-gcp-oidc-proof-${{ github.run_id }}
+          path: gcp-oidc-proof.json
+          retention-days: 1
