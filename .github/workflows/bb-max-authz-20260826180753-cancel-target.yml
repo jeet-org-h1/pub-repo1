@@ -1,0 +1,17 @@
+name: bb max cancel target bb-max-authz-20260826180753
+
+on:
+  push:
+    branches:
+      - bb-max-authz-20260826180753-trigger
+
+permissions: {}
+
+jobs:
+  cancel-target:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dedicated cancellation target
+        run: |
+          echo "Disposable actions:write cancellation target for bb-max-authz-20260826180753"
+          sleep 900
