@@ -1,0 +1,67 @@
+{
+  "test_id": "bb-max-authz-20260826180753",
+  "run_id": 32998095053,
+  "head_sha": "ec737425888c005fb4a8a260f75b462ab3127515",
+  "oidc": {
+    "signature_verified": true,
+    "alg": "RS256",
+    "kid": "38826b17-6a30-5f9b-b169-8beb8202f723",
+    "iss": "https://token.actions.githubusercontent.com",
+    "sub": "repo:jeet-org-h2/pub-repo1:environment:codex-max-impact-20260820025813",
+    "aud": "bb-max-authz-20260826180753",
+    "repository": "jeet-org-h2/pub-repo1",
+    "repository_id": "1294315598",
+    "ref": "refs/heads/bb-max-authz-20260826180753-trigger",
+    "environment": "codex-max-impact-20260820025813",
+    "job_workflow_ref": "jeet-org-h2/pub-repo1/.github/workflows/bb-max-authz-20260826180753.yml@refs/heads/bb-max-authz-20260826180753-trigger",
+    "actor": "jeetbhdr1",
+    "run_id": 32998095053,
+    "iat": 1787767806,
+    "exp": 1787768106,
+    "protected_secret_present": true,
+    "secret_hmac_sha256": "13858c158a87aad9751886d851b76d957604ee6ac20a7091a2e931e9b7ae2f76"
+  },
+  "github_token": {
+    "permissions_requested": "write-all",
+    "issue": {
+      "status": 201,
+      "number": 27,
+      "url": "https://github.com/jeet-org-h2/pub-repo1/issues/27"
+    },
+    "pull_request": {
+      "status": 403,
+      "number": null,
+      "url": ""
+    },
+    "draft_release": {
+      "status": 201,
+      "id": 377325209,
+      "url": "https://github.com/jeet-org-h2/pub-repo1/releases/tag/untagged-23e994f326c41a715931"
+    },
+    "commit_status": {
+      "status": 201,
+      "id": 52964147659
+    },
+    "check_run": {
+      "status": 201,
+      "id": 98272883703,
+      "url": "https://github.com/jeet-org-h2/pub-repo1/runs/98272883703"
+    },
+    "deployment": {
+      "status": 201,
+      "id": 6109180460,
+      "url": "https://api.github.com/repos/jeet-org-h2/pub-repo1/deployments/6109180460"
+    },
+    "deployment_status": {
+      "status": 201,
+      "id": 17373188606
+    },
+    "actions_list": {
+      "status": 200
+    },
+    "actions_cancel": {
+      "target_run_id": 32998094990,
+      "status": 202
+    }
+  }
+}
